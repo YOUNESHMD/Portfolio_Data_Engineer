@@ -77,6 +77,46 @@ Pour SuperSmartMarket, j’ai reconstitué les relations entre les tables avec *
 *Maintenez et documentez un système de stockage des données sécurisé et performant*
 
 J’ai migré un fichier CSV d’admissions médicales vers **MongoDB** avec **Python**, dans un environnement **Docker Compose**. J’ai documenté la structure des documents, les index et les rôles d’accès.
+### Architecture de la solution
+
+```mermaid
+flowchart TD
+    A["Fichier CSV<br/>Données médicales"]
+
+    subgraph Docker["🐳 Docker Compose"]
+
+        subgraph Python["Conteneur Python"]
+            B["Script de migration<br/>Python / PyMongo"]
+            C["Nettoyage et conversion<br/>des données"]
+            B --> C
+        end
+
+        subgraph Mongo["Conteneur MongoDB"]
+            D[("Base healthcare_db")]
+            E["Collection patients"]
+            D --> E
+        end
+
+        C -->|Insertion des documents| D
+    end
+
+    A --> B
+    E --> F["Contrôle qualité"]
+    E --> G["Rôles et permissions"]
+    E --> H["Indexation"]
+
+    style A fill:#64748b,color:#fff
+    style B fill:#2563eb,color:#fff
+    style C fill:#2563eb,color:#fff
+    style D fill:#15803d,color:#fff
+    style E fill:#15803d,color:#fff
+    style F fill:#7c3aed,color:#fff
+    style G fill:#b91c1c,color:#fff
+    style H fill:#b45309,color:#fff
+    style Docker fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1
+    style Python fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    style Mongo fill:#dcfce7,stroke:#15803d,color:#166534
+```
 
 **Résultat.** Chaque document représente une admission. Une même personne peut donc apparaître plusieurs fois dans la collection.
 
@@ -253,6 +293,13 @@ Le contrôle consiste à comparer le droit attendu au résultat calculé dans Po
 J’ai étudié l’évolution de Puls-Events vers un service multi-ville avec mémoire de conversation, recherche Web de secours et suivi de la qualité. J’ai priorisé les fonctionnalités, comparé trois fournisseurs et établi un planning de **six sprints de deux semaines**.
 
 **Résultat.** J’ai retenu une architecture cible sur Google Cloud avec Cloud Run, Cloud Run Jobs et Cloud SQL PostgreSQL en haute disponibilité. Le backlog et le budget distinguent le périmètre de lancement des évolutions optionnelles.
+### Architecture cloud cible
+
+<p align="center">
+  <img src="images/P13_architecture_cloud.png"
+       width="850"
+       alt="Architecture cloud Google Cloud du MVP Puls-Events">
+</p>
 
 **Comparaison budgétaire.** J’ai comparé les trois offres pour une même charge mensuelle de 10 000 requêtes et 30 tâches d’ingestion.
 
