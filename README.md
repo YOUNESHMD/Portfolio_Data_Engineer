@@ -269,13 +269,44 @@ Pour BottleNeck, j’ai organisé avec **Kestra, YAML et des scripts shell** l�
 
 Pour Puls-Events, j’ai préparé les données OpenAgenda de Toulouse avec **Python et pandas**. **FAISS** recherche les fiches pertinentes, **LangChain** les transmet au modèle **Mistral** et **Streamlit** affiche la réponse.
 
+### Architecture du système RAG
+
 ```mermaid
 flowchart TD
-  A["Fiches OpenAgenda"] --> B["Index FAISS"]
-  C["Question dans Streamlit"] --> D["Recherche avec LangChain"]
-  B --> D
-  D --> E["Question et fiches sélectionnées"]
-  E --> F["Réponse de Mistral"]
+    subgraph INDEX["1. Indexation des données"]
+        A["OpenAgenda / OpenDataSoft"]
+        B["Collecte et nettoyage<br/>Python · Pandas"]
+        C["Génération des embeddings"]
+        D[("Index vectoriel FAISS")]
+        A --> B --> C --> D
+    end
+
+    subgraph RAG["2. Recherche et génération"]
+        E["Question utilisateur<br/>Streamlit"]
+        F["Vectorisation de la question"]
+        G["Recherche par similarité"]
+        H["Construction du prompt<br/>LangChain"]
+        I["LLM · Mistral AI"]
+        J["Recommandations contextualisées"]
+
+        E --> F --> G --> H --> I --> J
+        E --> H
+    end
+
+    D --> G
+
+    style A fill:#64748b,color:#fff
+    style B fill:#2563eb,color:#fff
+    style C fill:#2563eb,color:#fff
+    style D fill:#15803d,color:#fff
+    style E fill:#64748b,color:#fff
+    style F fill:#2563eb,color:#fff
+    style G fill:#15803d,color:#fff
+    style H fill:#7c3aed,color:#fff
+    style I fill:#9333ea,color:#fff
+    style J fill:#0f766e,color:#fff
+    style INDEX fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    style RAG fill:#f3e8ff,stroke:#9333ea,color:#581c87
 ```
 
 **Résultat.** Le prototype RAG recherche des événements dans un corpus local et s’appuie sur les fiches retrouvées pour formuler sa réponse.
