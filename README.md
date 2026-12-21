@@ -326,11 +326,54 @@ flowchart TD
 
 J’ai automatisé le traitement des activités sportives des salariés avec **Python, Kestra et PostgreSQL 16**. Les données passent par trois niveaux avant leur restitution dans **Power BI**.
 
+### Architecture de la solution
+
 ```mermaid
-flowchart LR
-  A[Bronze • Données brutes] --> B[Silver • Données contrôlées]
-  B --> C[Gold • Droits calculés]
-  C --> D[Power BI • Suivi RH]
+flowchart TD
+    A["Données RH"]
+    B["Activités sportives"]
+    C["Données de trajets"]
+
+    subgraph DOCKER["Docker Compose"]
+        D["Kestra - Orchestration des flux"]
+        E["Scripts Python et SQL"]
+
+        subgraph PG["PostgreSQL 16"]
+            F["BRONZE - Données brutes"]
+            G["SILVER - Nettoyage et contrôles"]
+            H["GOLD - Calcul des droits"]
+            I["Primes sportives"]
+            J["Jours de bien-être"]
+
+            F ==> G ==> H
+            H ==> I
+            H ==> J
+        end
+
+        D ==> E ==> F
+    end
+
+    A ==> E
+    B ==> E
+    C ==> E
+    I ==> K["Power BI - Tableau de bord RH"]
+    J ==> K
+
+    style A fill:#64748b,color:#fff
+    style B fill:#64748b,color:#fff
+    style C fill:#64748b,color:#fff
+    style D fill:#7c3aed,color:#fff
+    style E fill:#2563eb,color:#fff
+    style F fill:#b45309,color:#fff
+    style G fill:#94a3b8,color:#111827
+    style H fill:#eab308,color:#111827
+    style I fill:#15803d,color:#fff
+    style J fill:#15803d,color:#fff
+    style K fill:#0f766e,color:#fff
+    style PG fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    style DOCKER fill:#f0f9ff,stroke:#0284c7,stroke-width:2px,color:#0369a1
+
+    linkStyle default stroke:#3b82f6,stroke-width:4px
 ```
 
 **Résultat.** Le tableau de bord distingue les jours de bien-être liés aux activités sportives et la prime liée aux trajets domicile-travail.
