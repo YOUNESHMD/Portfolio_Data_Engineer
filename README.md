@@ -142,6 +142,40 @@ db.getSiblingDB("healthcare_db").patients.aggregate([
 
 À Seattle, j’ai préparé les caractéristiques des bâtiments avec **pandas** et entraîné des modèles de régression avec **scikit-learn**. J’ai exposé le modèle Random Forest via **BentoML**, avec validation des entrées par **Pydantic**, puis conteneurisé le service pour **AWS ECS Fargate**.
 
+### Architecture de la solution
+
+```mermaid
+flowchart TD
+    A["Données énergétiques de Seattle"]
+    B["Préparation des données<br/>Python · Pandas · NumPy"]
+    C["Entraînement et optimisation<br/>Scikit-learn · GridSearchCV"]
+    D["Modèle retenu<br/>Random Forest"]
+    E["Développement et tests API<br/>BentoML · Pydantic · Swagger"]
+    F["Conteneurisation<br/>Docker via BentoML"]
+
+    subgraph AWS["AWS Cloud"]
+        G["Amazon ECR<br/>Stockage de l'image"]
+        H["Amazon ECS Fargate<br/>Exécution du conteneur"]
+        G --> H
+    end
+
+    I["Prédiction de la consommation énergétique"]
+
+    A --> B --> C --> D --> E --> F --> G
+    H --> I
+
+    style A fill:#64748b,color:#fff
+    style B fill:#2563eb,color:#fff
+    style C fill:#15803d,color:#fff
+    style D fill:#15803d,color:#fff
+    style E fill:#7c3aed,color:#fff
+    style F fill:#0284c7,color:#fff
+    style G fill:#d97706,color:#fff
+    style H fill:#d97706,color:#fff
+    style I fill:#0f766e,color:#fff
+    style AWS fill:#ffedd5,stroke:#ea580c,color:#9a3412
+```
+
 **Résultat.** Une application peut transmettre les caractéristiques d’un bâtiment à l’API et obtenir une estimation de sa consommation énergétique.
 
 **Exemple de vérification.** Pour un bâtiment du jeu de test, je compare la prédiction en kBtu au relevé réel. Sur le même ensemble de bâtiments, l’erreur absolue moyenne permet de comparer Random Forest à une régression linéaire dans une unité compréhensible par le métier.
