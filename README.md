@@ -413,9 +413,9 @@ J’ai étudié l’évolution de Puls-Events vers un service multi-ville avec m
 
 | Fournisseur | Estimation mensuelle de l’infrastructure seule |
 |---|---:|
-| Google Cloud | 338,91 USD |
-| AWS | 382,27 USD |
-| Microsoft Azure | 422,10 USD |
+| Google Cloud | 261,16 USD |
+| AWS | 360,51 USD |
+| Microsoft Azure | 319,09 USD |
 
 Dans ce scénario, Google Cloud présente le coût estimé le plus faible. Avec Mistral et Brave Search, le budget d’exploitation atteint **373,31 USD par mois**. Le développement prioritaire est estimé à **22 400 € HT sur 12 semaines**. Reporter les options permet de différer 4 000 € HT de dépenses.
 
@@ -424,4 +424,4 @@ Dans ce scénario, Google Cloud présente le coût estimé le plus faible. Avec 
 - **Compétences démontrées** — Comparaison cloud, estimation des coûts et priorisation du backlog.
 - **Valeur ajoutée** — Donner au décideur les éléments nécessaires pour choisir le périmètre de lancement et anticiper le coût récurrent.
 
-<!-- Ajouter ici le lien vérifié vers le dépôt P13 ou son livrable. -->
+[Consulter le projet 12 sur GitHub](https://github.com/YOUNESHMD/Projet_13_Passer_du_systeme_IA_du_POC_au_MVP_et_realiser_le_portfolio_de_Data_Enginee)
