@@ -424,4 +424,4 @@ Dans ce scénario, Google Cloud présente le coût estimé le plus faible. Avec 
 - **Compétences démontrées** — Comparaison cloud, estimation des coûts et priorisation du backlog.
 - **Valeur ajoutée** — Donner au décideur les éléments nécessaires pour choisir le périmètre de lancement et anticiper le coût récurrent.
 
-[Consulter le projet 12 sur GitHub](https://github.com/YOUNESHMD/Projet_13_Passer_du_systeme_IA_du_POC_au_MVP_et_realiser_le_portfolio_de_Data_Enginee)
+[Consulter le projet 13 sur GitHub](https://github.com/YOUNESHMD/Projet_13_Passer_du_systeme_IA_du_POC_au_MVP_et_realiser_le_portfolio_de_Data_Enginee)
